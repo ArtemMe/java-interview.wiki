@@ -1,0 +1,1 @@
+https://javadevblog.com/chto-takoe-heap-i-stack-pamyat-v-java.html
