@@ -3,9 +3,6 @@
 `cd <dir where Dockerfile is>`
 `docker build -t <service name> .`    
 
-### Check images:     
-`docker images`    
-
 ### Push on docker hub.docker.com
 `docker tag <service name> netlenskiy/virgin:<service name>`      
 `docker push mmtrco/virginco:<service_name>`
@@ -14,7 +11,10 @@
 ### Info
 View running containers
 
-`docker container ls`
+`docker container ls`    
+
+View images    
+`docker images`  
 ## Docker compose
 Compose is a tool for defining and running multi-container Docker applications
 ### Running 
