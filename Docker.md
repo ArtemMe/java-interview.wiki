@@ -5,6 +5,7 @@
 `docker build -t <service name> .`
 ### Push on docker hub.docker.com
 `docker tag <service name> netlenskiy/virgin:<service name>`
+`docker push mmtrco/virginco:<service_name>`
 
 `docker login`
 ### Info
