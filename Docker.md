@@ -23,4 +23,7 @@ Compose is a tool for defining and running multi-container Docker applications
 `docker-compose up`
 
 ### Restart one of container in docker compose
-`docker-compose restart <name of container>`
+`docker-compose restart <name of container>`     
+
+### Посмотреть логи для контейнера
+`docker-compose logs <name of container>`
