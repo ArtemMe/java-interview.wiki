@@ -26,4 +26,7 @@ Compose is a tool for defining and running multi-container Docker applications
 `docker-compose restart <name of container>`     
 
 ### Посмотреть логи для контейнера
-`docker-compose logs <name of container>`
+`docker-compose logs <name of container>`     
+
+### Запуск shell    
+docker exec -i -t <container_id> bash
