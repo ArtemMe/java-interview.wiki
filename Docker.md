@@ -29,4 +29,11 @@ Compose is a tool for defining and running multi-container Docker applications
 `docker-compose logs <name of container>`     
 
 ### Запуск shell    
-docker exec -i -t <container_id> bash
+`docker exec -i -t <container_id> bash`     
+
+
+### Сеть в docker    
+`docker network ls`     
+По умолчанию создается три сети host, none, bridge.      
+Пример запуска
+`docker run -dit --name alpine4 --network alpine-net alpine ash`
