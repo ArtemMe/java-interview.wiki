@@ -1,4 +1,8 @@
 # Usefull comands:
+
+### Install:
+https://docs.docker.com/install/linux/docker-ce/centos/
+
 ### Build:
 `cd <dir where Dockerfile is>`
 `docker build -t <service name> .`    
