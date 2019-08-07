@@ -164,3 +164,93 @@ jmsTemplateEpInSpecQueue.send(session ->
                 session.createTextMessage("hello")
 );
 ```
+
+## Настройка для WildFly 12 второй способ (проще)
+1. Грузим архив [тут](https://repository.apache.org/content/repositories/releases/org/apache/activemq/activemq-rar/)     
+2. Деплоим его как любой проект в WilfFly.    
+3. В standalone.xml прописываем     
+```
+<resource-adapter id="activemq-rar-2.rar"> <!-- Название которое будет отображатьлся в ui -->
+                    <archive>
+                        activemq-rar-5.15.6.rar <!-- Название архива который задеплоили-->
+                    </archive>
+                    <transaction-support>XATransaction</transaction-support>
+                    <config-property name="ServerUrl">
+                        tcp://localhost:61616
+                    </config-property>
+                    <config-property name="UseInboundSession">
+                        false
+                    </config-property>
+                    <connection-definitions>
+                        <connection-definition class-name="org.apache.activemq.ra.ActiveMQManagedConnectionFactory" jndi-name="java:jboss/ConnectionFactory" enabled="true" tracking="false" use-java-context="true" pool-name="ConnectionFactory">
+                            <config-property name="redeliveryUseExponentialBackOff">
+                                true
+                            </config-property>
+                            <config-property name="maximumRedeliveryDelay">
+                                20000
+                            </config-property>
+                            <config-property name="initialRedeliveryDelay">
+                                10000
+                            </config-property>
+                            <config-property name="redeliveryBackOffMultiplier">
+                                10000
+                            </config-property>
+                        </connection-definition>
+                        <connection-definition class-name="org.apache.activemq.ra.ActiveMQManagedConnectionFactory" jndi-name="java:/ConnectionFactory_2" enabled="true" tracking="false" use-java-context="true" pool-name="ConnectionFactory_2">
+                            <config-property name="initialRedeliveryDelay">
+                                20000
+                            </config-property>
+                        </connection-definition>
+                    </connection-definitions>
+                    <admin-objects>
+                        <admin-object class-name="org.apache.activemq.command.ActiveMQQueue" jndi-name="jms/queueMezhListen" pool-name="queueMezhListen">
+                            <config-property name="PhysicalName">
+                                queueMezhListen
+                            </config-property>
+                        </admin-object>
+                        <admin-object class-name="org.apache.activemq.command.ActiveMQQueue" jndi-name="jms/queueMezhListen_2" pool-name="queueMezhListen_2">
+                            <config-property name="PhysicalName">
+                                queueMezhListen_2
+                            </config-property>
+                        </admin-object>
+                    </admin-objects>
+                </resource-adapter>
+            </resource-adapters>
+```
+4. Готово!    
+
+## Настройка переотправки (redelivery policy)
+1. Ссылки на докуентацию [раз](http://activemq.apache.org/message-redelivery-and-dlq-handling.html) [два](http://activemq.apache.org/redelivery-policy)     
+2. Не забывай смотреть какая версия у твоего адптера для activeMq, потому что параметры могут меняться соответсвенно адптер может вообще не стартануть. Дл просмотра нужных параметров нужно лезть в код адаптера :(. Например в версии адптера 5.15.x  нет параметра для фабрики redeliveryDelay хотя в докуменатции этот параметр есть.
+3. Пример настройки переотправки:    
+```
+ <connection-definitions>
+                        <connection-definition class-name="org.apache.activemq.ra.ActiveMQManagedConnectionFactory" jndi-name="java:jboss/ConnectionFactory" enabled="true" tracking="false" use-java-context="true" pool-name="ConnectionFactory">
+                            <config-property name="redeliveryUseExponentialBackOff">
+                                true
+                            </config-property>
+                            <config-property name="maximumRedeliveryDelay">
+                                20000
+                            </config-property>
+                            <config-property name="initialRedeliveryDelay">
+                                10000
+                            </config-property>
+                            <config-property name="redeliveryBackOffMultiplier">
+                                10000
+                            </config-property>
+                        </connection-definition>
+                        <connection-definition class-name="org.apache.activemq.ra.ActiveMQManagedConnectionFactory" jndi-name="java:/ConnectionFactory_2" enabled="true" tracking="false" use-java-context="true" pool-name="ConnectionFactory_2">
+                            <config-property name="initialRedeliveryDelay">
+                                20000
+                            </config-property>
+                        </connection-definition>
+                    </connection-definitions>
+```
+
+4. После того как у сообщение закончились попытки переотпрвки и если у него стоит флаг persist=true оно отправляется в dead queue по умолчанию эта очередь называется ActiveMQ.DLQ .
+
+5. Чтобы сессия была транзакционной т.е чтобы работали флаги которые передаются при создании сессии    
+```
+QueueSession session = (QueueSession) connection.createSession(true, Session.AUTO_ACKNOWLEDGE);
+```
+Требуется указать параметр в ресурс адаптере: ```useSessionArgs=true```  
