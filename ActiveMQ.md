@@ -254,3 +254,11 @@ jmsTemplateEpInSpecQueue.send(session ->
 QueueSession session = (QueueSession) connection.createSession(true, Session.AUTO_ACKNOWLEDGE);
 ```
 Требуется указать параметр в ресурс адаптере: ```useSessionArgs=true```  
+
+## Работа через rest api с activeMq.    
+1. Чтобы послать сообщение в очредь можно воспользоваться таким запросом:
+
+```
+curl -u admin:admin -d "body=ex" -d "guid=3456&unstandartM=tratat" http://localhost:8161/api/message/queueMezhListen?type=queue
+
+```
