@@ -160,3 +160,5 @@ CREATE INDEX CONCURRENTLY sales_quantity_index
 * Индексы с включенными полями (индексы по несольким полям)
 * Индексы с параметрами ASC|DESC или SORT_IN_TEMPDB. Первый помогает при командах order by, второй ускоряет создание индексов.
 * Большое кол-во индексов снижает производительность вставки апдейтов так как их нужно будет пересчитывать.
+
+Курс по БД: https://www.youtube.com/playlist?list=PLrCZzMib1e9oOFQbuOgjKYbRUoA8zGKnj
