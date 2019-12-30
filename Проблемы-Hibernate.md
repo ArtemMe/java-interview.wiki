@@ -101,5 +101,6 @@ select * from author where id = ?
 1. FetchMode.SUBSELECT
 2. FetchMode.JOIN
 
-По проблеме: * https://www.waveaccess.ru/blog/2017/oct/10/hibernategorm-%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B-nplus1.aspx 
+По проблеме:      
+* https://www.waveaccess.ru/blog/2017/oct/10/hibernategorm-%D1%80%D0%B5%D1%88%D0%B5%D0%BD%D0%B8%D0%B5-%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D1%8B-nplus1.aspx 
 * https://dou.ua/lenta/articles/hibernate-fetch-types/
