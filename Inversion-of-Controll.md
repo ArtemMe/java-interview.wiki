@@ -3,7 +3,6 @@
 * Dependency Inversion - описание подхода для инверсии зависимости.
 * Ioc - контейнеры - это фреймворки реализующие подход Iversion of Controll      
 
-
 ## Dependency Inversion    
 ```
 public class Foo {
@@ -14,9 +13,7 @@ public class Foo {
   }
 }
 ```
-
 Сейчас Foo зависит от Bar. Добавляем интерфейс чтобы Foo не зависил от реализации Bar.
-
 ```
 public class Foo {
   private IBar itsBar;
@@ -27,9 +24,7 @@ public class Foo {
 }
 ```
 ## Dependency Injection
-
 Используем этот подходи чтобы вынести код инстантинации в другое место.
-
 ```
 public class Foo {
   private IServer itsServer;
@@ -39,6 +34,8 @@ public class Foo {
   }
 }
 ```
+
+Как внедрять зависимости уже решает сам фреймворк.
 Техники для добавления зависимостей:    
 * Setter injection
 * Constructor injection
